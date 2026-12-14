@@ -1,4 +1,5 @@
-﻿#include <iostream>
+﻿#define _CRT_SECURE_NO_WARNINGS
+#include <iostream>
 #include <fstream>
 #include <string>
 #include <limits>
@@ -91,8 +92,7 @@ void inputPipe(Pipe& pipe) {
 
 void editPipeRepair(Pipe& pipe) {
     pipe.inRepair = !pipe.inRepair;
-    std::cout << "Новый статус: "
-        << (pipe.inRepair ? "в ремонте" : "исправна") << "\n";
+    std::cout << "Новый статус: " << (pipe.inRepair ? "в ремонте" : "исправна") << "\n";
 }
 
 void printPipe(const Pipe& pipe) {
@@ -126,9 +126,7 @@ void inputCSTotalShops(CompressorStation& cs) {
 
 void inputCSActiveShops(CompressorStation& cs) {
     std::cout << "Количество цехов в работе: ";
-    while (!(std::cin >> cs.activeShops)
-        || cs.activeShops < 0
-        || cs.activeShops > cs.totalShops) {
+    while (!(std::cin >> cs.activeShops) || cs.activeShops < 0 || cs.activeShops > cs.totalShops) {
         std::cin.clear();
         std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
         std::cout << "Ошибка! Введите число от 0 до " << cs.totalShops << ": ";
@@ -137,9 +135,7 @@ void inputCSActiveShops(CompressorStation& cs) {
 
 void inputCSClass(CompressorStation& cs) {
     std::cout << "Класс станции (от 1 до 4): ";
-    while (!(std::cin >> cs.stationClass)
-        || cs.stationClass < '1'
-        || cs.stationClass > '4') {
+    while (!(std::cin >> cs.stationClass) || cs.stationClass < '1' || cs.stationClass > '4') {
         std::cin.clear();
         std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
         std::cout << "Ошибка! Введите число от 1 до 4: ";
@@ -461,17 +457,17 @@ int main()
             }
         }
         else if (choice == 7) {
-            std::string fn = inputLine("Имя файла для сохранения: "); // CHANGED
-            saveToFile(fn, pipes, css);                               // CHANGED
+            std::string fn = inputLine("Имя файла для сохранения: ");
+            saveToFile(fn, pipes, css);
         }
         else if (choice == 8) {
-            std::string fn = inputLine("Имя файла для загрузки: "); // CHANGED
-            loadFromFile(fn, pipes, css);                           // CHANGED
-            nextPipeId = 1; nextCSId = 1;                           // NEW
-            for (const auto& [id, _] : pipes) if (id >= nextPipeId) nextPipeId = id + 1; // NEW
-            for (const auto& [id, _] : css)   if (id >= nextCSId)   nextCSId = id + 1; // NEW
+            std::string fn = inputLine("Имя файла для загрузки: ");
+            loadFromFile(fn, pipes, css);
+            nextPipeId = 1; nextCSId = 1;
+            for (const auto& [id, _] : pipes) if (id >= nextPipeId) nextPipeId = id + 1;
+            for (const auto& [id, _] : css)   if (id >= nextCSId)   nextCSId = id + 1;
         }
-        else if (choice == 9) {                                     // NEW
+        else if (choice == 9) {
             std::cout << "1 - по названию, 2 - по признаку 'в ремонте': ";
             int m; std::cin >> m;
             std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
@@ -485,10 +481,10 @@ int main()
                 std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
                 found = findPipesByRepair(pipes, r == 1);
             }
-            logAction("search pipes, found=" + std::to_string(found.size())); // NEW
-            for (int id : found) { std::cout << "id=" << id; printPipe(pipes[id]); } // NEW
+            logAction("search pipes, found=" + std::to_string(found.size()));
+            for (int id : found) { std::cout << "id=" << id; printPipe(pipes[id]); }
         }
-        else if (choice == 10) {                                    // NEW
+        else if (choice == 10) {
             std::cout << "1 - по названию, 2 - по % незадействованных цехов: ";
             int m; std::cin >> m;
             std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
@@ -502,10 +498,10 @@ int main()
                 std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
                 found = findCSByIdlePercent(css, p);
             }
-            logAction("search cs, found=" + std::to_string(found.size())); // NEW
-            for (int id : found) { std::cout << "id=" << id; printCS(css[id]); } // NEW
+            logAction("search cs, found=" + std::to_string(found.size()));
+            for (int id : found) { std::cout << "id=" << id; printCS(css[id]); }
         }
-        else if (choice == 11) {                                    // NEW
+        else if (choice == 11) {
             std::cout << "1 - по названию, 2 - по признаку 'в ремонте': ";
             int m; std::cin >> m;
             std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
@@ -529,13 +525,13 @@ int main()
             logAction("batch pipe action=" + std::to_string(act) +
                 " count=" + std::to_string(subset.size()));
         }
-        else if (choice == 12) {                                    // NEW
+        else if (choice == 12) {
             int id; std::cout << "id трубы для удаления: "; std::cin >> id;
             std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
             if (pipes.erase(id)) { std::cout << "Удалено\n"; logAction("delete pipe id=" + std::to_string(id)); }
             else std::cout << "Не найдено\n";
         }
-        else if (choice == 13) {                                    // NEW
+        else if (choice == 13) {
             int id; std::cout << "id КС для удаления: "; std::cin >> id;
             std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
             if (css.erase(id)) { std::cout << "Удалено\n"; logAction("delete cs id=" + std::to_string(id)); }
@@ -549,6 +545,6 @@ int main()
             std::cout << "Неверный пункт меню.\n";
         }
     } while (choice != 0);
-    g_log.close();                                          // NEW
+    g_log.close();
     return 0;
 }
